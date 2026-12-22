@@ -1,0 +1,73 @@
+<!doctype html>
+<!-- The photographs retain their original colors for comparing the rooms and dishes. Both maps use the same grayscale controls. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Dinner with Nikoo</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Dinner with Nikoo">
+<meta name="description" content="Explore nine Los Angeles restaurants from Beverly Hills to the Arts District. Compare the rooms, see the food and plan dinner.">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="guide.css">
+<script type="module" src="guide.js"></script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="map-icon" viewBox="0 0 24 24"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17M15 5v17"/></symbol>
+<symbol id="list-icon" viewBox="0 0 24 24"><path d="M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2 9.2 9.2 0 1 0 20.8 14.1Z"/></symbol>
+<symbol id="fit-icon" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+<symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+</svg>
+<header>
+<a class="brand" href="#map"><img src="mark.svg" alt="" width="36" height="36"><h1>Dinner with Nikoo</h1></a>
+<nav aria-label="Browse restaurants">
+<a id="show-map" href="#map" aria-current="page"><svg><use href="#map-icon"/></svg>Map</a>
+<a id="show-list" href="#directory"><svg><use href="#list-icon"/></svg>Directory</a>
+</nav>
+<div class="options">
+<div class="switch" aria-label="Show photos of" role="group"><button data-photo="0" aria-pressed="true">Rooms</button><button data-photo="1" aria-pressed="false">Food</button></div>
+<button id="theme" title="Use light mode" aria-label="Use light mode"><svg><use href="#sun"/></svg></button>
+</div>
+</header>
+<main>
+<noscript>Turn on JavaScript to open the restaurant map and directory.</noscript>
+<section aria-label="Dining map" id="map">
+<div id="viewport" tabindex="0" aria-label="Restaurant locations, use the zoom tools below to enlarge"><div id="atlas">
+<section id="city" class="panel"><picture><source media="(max-width:760px)" srcset="city-small.svg"><img class="streets" src="city.svg" alt="Los Angeles street map, west to east" width="1320" height="1150" draggable="false"></picture><h2>Los Angeles</h2><button id="detail-area" aria-label="See Arts District close-up" title="See Arts District close-up"></button></section>
+<section id="arts" class="panel"><img class="streets" src="arts.svg" alt="Arts District, from East Third Street to East Seventh Place" width="840" height="1150" draggable="false"><h2>Arts District</h2></section>
+</div></div>
+<div class="under">
+<span><span>9 restaurants <i>·</i> </span>7 downtown <i>·</i> 2 farther west</span>
+<div class="zoom"><button id="smaller" title="Zoom out" aria-label="Zoom out"><svg><use href="#minus"/></svg></button><button id="fit" title="Fit both maps" aria-label="Fit both maps"><svg><use href="#fit-icon"/></svg></button><button id="larger" title="Zoom in" aria-label="Zoom in"><svg><use href="#plus"/></svg></button></div>
+</div>
+</section>
+<section id="directory" hidden aria-label="Restaurant directory">
+<div class="filters" role="group" aria-label="Filter by area"><button data-zone="all" aria-pressed="true">All nine</button><button data-zone="dt">Downtown</button><button data-zone="arts">Arts District</button><button data-zone="west">Farther west</button></div>
+<div id="entries"></div></section>
+</main>
+<footer><details><summary>Map and photo credits</summary>
+<p>Both maps face north. The second enlarges the Arts District so you can distinguish the neighbors on East Third Street and East Seventh Place. Pins mark approximate building locations. Use the restaurant’s address for directions.</p>
+<p>Street and water data from the <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html" target="_blank" rel="noopener noreferrer">U.S. Census Bureau’s 2025 TIGER/Line files</a> for Los Angeles County. Each restaurant includes its photo and menu sources.</p></details><span>Menu notes · Dec 22, 2026</span></footer>
+<dialog id="restaurant" aria-labelledby="restaurant-name">
+<div class="detail-wrap">
+<div class="gallery"><img id="feature" alt=""><div class="photo-bar">
+<div class="switch" aria-label="Restaurant photos" role="group"><button data-shot="0">Room</button><button data-shot="1">Food</button></div><a id="credit" target="_blank" rel="noopener noreferrer"></a></div>
+</div>
+<div class="details-pane">
+<div class="place-head"><span id="area"></span><button id="close" aria-label="Close restaurant"><svg><use href="#cross"/></svg></button></div>
+<h2 id="restaurant-name"></h2><p id="style"></p>
+<p id="pitch"></p>
+<address></address>
+<div id="actions"></div>
+<div id="folds"></div>
+<div class="nextprev"><button id="prev">Previous</button><span id="count"></span><button id="next">Next</button></div>
+</div>
+</div>
+</dialog>
+</body></html>

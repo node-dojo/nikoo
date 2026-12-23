@@ -25,7 +25,7 @@
 <meta name="twitter:image:alt" content="A rabbit covers his face over a single baby carrot. Across a glowing candle, his date smiles at a feast of pasta, steak, fries, garlic bread and cake.">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="guide.css?v=2">
-<link rel="stylesheet" href="access.css?v=2">
+<link rel="stylesheet" href="access.css?v=3">
 <script type="module" src="access.js"></script>
 </head>
 <body class="locked">
@@ -50,7 +50,38 @@
         <noscript>Turn on JavaScript to unlock the map.</noscript>
       </form>
     </div>
-    <img class="buster" src="buster-remix.webp?v=2" width="638" height="1560" alt="Buster Baxter folds his arms and looks away, scowling in his black hoodie." fetchpriority="high" draggable="false">
+    <div class="portrait">
+      <!-- Keep the original illustration intact. Clip the background in the browser. -->
+      <svg aria-hidden="true" class="portrait-frame" width="0" height="0">
+        <defs>
+          <clipPath id="buster-outline" clipPathUnits="objectBoundingBox">
+            <path transform="scale(0.0011273957158962795 0.0005636978579481398)" d="
+              M 421 245
+              C 403 214 368 211 350 171 C 334 138 344 92 360 72
+              Q 373 57 379 76 C 386 121 423 115 447 170 Q 455 189 459 226
+              L 470 225 Q 467 210 463 204 L 468 204 L 474 225 L 480 225
+              Q 481 211 485 202 L 490 203 Q 485 214 485 225 L 496 226
+              C 486 125 548 137 556 74 Q 560 52 574 70
+              C 595 101 595 150 573 183 C 558 204 539 218 533 242
+              C 603 292 589 410 545 445 Q 574 449 575 472 Q 595 486 592 505
+              C 629 524 633 565 624 616 C 618 670 607 708 583 731
+              C 580 796 601 828 580 857 L 581 893 Q 581 906 571 906
+              C 572 1000 547 1086 539 1147 C 537 1182 554 1211 527 1316
+              C 540 1330 560 1333 555 1379 Q 583 1388 581 1409 Q 591 1419 585 1431
+              C 625 1480 578 1472 552 1539 Q 540 1569 498 1577 Q 467 1584 451 1562
+              Q 426 1564 401 1578 C 376 1591 307 1594 302 1572 Q 296 1553 313 1538
+              L 345 1504 Q 340 1494 346 1482 Q 331 1461 353 1446
+              C 323 1394 378 1382 352 1268 C 303 1195 292 1179 290 1130
+              C 282 1052 291 1001 301 937 Q 298 925 303 906
+              Q 286 904 294 863 C 271 831 298 801 299 745
+              C 242 741 231 674 257 635 L 274 601 Q 270 579 288 571
+              Q 302 515 350 502 Q 347 481 365 472 Q 369 445 423 443
+              L 421 430 C 358 370 364 289 421 245 Z"/>
+          </clipPath>
+        </defs>
+      </svg>
+      <img class="buster" src="buster.png" width="887" height="1774" alt="Buster in a black hoodie, arms folded, frowning to the right." fetchpriority="high" draggable="false">
+    </div>
   </div>
 </div>
 <div id="guide" inert>

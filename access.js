@@ -8,7 +8,7 @@ const reveal = document.querySelector('#reveal')
 
 function visibility(show) {
   field.type = show ? 'text' : 'password'
-  reveal.title = show ? 'Hide password' : 'Show password'
+  reveal.title = (show ? 'Hide ' : 'Show ') + field.placeholder
   reveal.setAttribute('aria-label', reveal.title)
 }
 reveal.onclick = () => {
@@ -81,7 +81,7 @@ form.addEventListener('submit', async event => {
   } catch (error) {
     if (error.name === 'OperationError') {
       field.setAttribute('aria-invalid', 'true')
-      message.textContent = 'Wrong password. Try again.'
+      message.textContent = 'Wrong ' + field.placeholder + '.'
       field.value = ''
     } else {
       message.textContent = 'Can’t load the map. Try again.'

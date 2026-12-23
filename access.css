@@ -1,4 +1,4 @@
-/* The character and the window share a baseline. The form occupies the clear space to his right. */
+/* The window sets the center line. The portrait sits on a separate layer. */
 #access {
   --scrim: rgb(0 0 0 / 52%);
   --window: #181818;
@@ -36,7 +36,10 @@
   align-items: end;
 }
 .window {
-  --slot: 20%;
+  --form-inset: 15cqw;
+  --form-gap: 4.25cqw;
+  --form-space: 6.5cqw;
+  --control: calc(var(--input-size) - .55rem);
   grid-area: 1 / 1;
   margin: 0 0 6cqw 11%;
   background: var(--window);
@@ -70,7 +73,7 @@
   align-items: center;
   justify-content:center;
   height: var(--bar);
-  padding: 0 2.6cqw 0 var(--slot);
+  padding-inline: 2.6cqw;
   gap: var(--sm);
   color:var(--muted);
   background: var(--chrome);
@@ -84,15 +87,19 @@
 }
 .title-bar svg {width:var(--md);height:var(--md)}
 #unlock {
-  margin: 0 7cqw 0 19cqw;
+  margin-inline: var(--form-inset);
+  text-align: center;
   position:relative;
-  padding: 8.5cqw 0 10cqw;
+  padding-block: var(--form-space);
 }
 #gate-heading {
-  font-size: 6.65cqw;
+  font-size: 6cqw;
+  max-width: 16ch;
+  margin-inline: auto;
+  text-wrap: balance;
   letter-spacing: -.065em;
   line-height: 1.08;
-  margin-bottom: 4.5cqw;
+  margin-bottom: var(--form-gap);
 }
 .pass-field {
   display:flex;
@@ -111,7 +118,8 @@
   width: 0;
   border: none;
   background: transparent;
-  padding: 0 0 0 var(--sm);
+  padding: 0;
+  text-align: center;
   height: 100%;
   outline: 0;
   color:var(--ink);
@@ -121,12 +129,12 @@
 .pass-field:focus-within {border-color:var(--ink);box-shadow:0 0 0 var(--thin) var(--ink)}
 .pass-field button {
   height:100%;
-  aspect-ratio:1;
+  width:var(--control);
   display:grid;
   place-items:center;
   flex-shrink:0;
 }
-#reveal {color:var(--muted)}
+#reveal {order:-1;color:var(--muted)}
 #reveal:hover {color:var(--ink)}
 #password[type="password"] ~ #reveal #slash {display:none}
 #enter {background:var(--ink);color:var(--input);border-radius:.16rem}
@@ -135,7 +143,8 @@
 #enter:disabled {opacity:.55}
 #gate-message {
   position:absolute;
-  top:calc(100% - 10cqw + var(--sm));
+  inset-inline:0;
+  top:calc(100% - var(--form-space) + var(--xs));
   font-size:var(--label);
   line-height:1.3;
   color:var(--muted);
@@ -145,13 +154,18 @@
 }
 @container (max-width:490px) {
   .portrait {width:min(25.5%, 23svh);left:16%}
-  .window {margin-bottom:6.5cqw;--bar:1.9rem;--input-size:2.85rem}
-  #unlock {margin-inline:21.5cqw 4cqw;padding-block:8cqw 14cqw}
-  #gate-heading {font-size:7.6cqw}
-  #gate-message {top:calc(100% - 14cqw + var(--xs));font-size:.75rem}
-  #password {padding-left:var(--xs)}
-  #reveal {width:2.1rem}
-  .title-bar {padding-left:25%}
+  .window {
+    --bar:1.9rem;
+    --input-size:2.85rem;
+    --form-inset:13cqw;
+    --form-gap:5cqw;
+    --form-space:8cqw;
+    --control:min(10.75cqw,2.3rem);
+    margin-bottom:6.5cqw;
+  }
+  #gate-heading {font-size:6.5cqw}
+  #gate-message {font-size:.75rem}
+  #password::placeholder {font-size:min(3.78cqw, var(--body));letter-spacing:-.04em}
   .title-bar {gap:var(--xs)}
 }
 @media(max-height: 510px) and (orientation:landscape) {

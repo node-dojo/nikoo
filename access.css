@@ -75,7 +75,7 @@
   height: var(--bar);
   padding-inline: 2.6cqw;
   gap: var(--sm);
-  color:var(--muted);
+  color:var(--ink);
   background: var(--chrome);
   border-bottom: var(--line);
 }
@@ -85,7 +85,12 @@
   height: .56rem;
   background: repeating-linear-gradient(var(--edge) 0 var(--thin),transparent var(--thin) .25rem);
 }
-.title-bar svg {width:var(--md);height:var(--md)}
+.title-bar span {
+  font-size: clamp(var(--label), 5cqw, var(--title));
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+}
 #unlock {
   margin-inline: var(--form-inset);
   text-align: center;

@@ -56,16 +56,14 @@
   transform: translateX(-50%);
   pointer-events: none;
 }
-.portrait-frame {position:absolute;width:0;height:0}
 .buster {
-  /* Frame the figure from (231, 49) in the uploaded 887 by 1774 drawing. */
+  /* Frame the figure from (231, 49) in the transparent 887 by 1774 drawing. */
   position: absolute;
   display: block;
   width: calc(100% * 887 / 410);
   height: auto;
   left: calc(-100% * 231 / 410);
   top: calc(-100% * 49 / 1556);
-  clip-path: url(#buster-outline);
 }
 .title-bar {
   display: flex;

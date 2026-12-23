@@ -26,19 +26,38 @@ async function readFile(url) {
   return new Uint8Array(await response.arrayBuffer())
 }
 
-// A fresh salt prefixes the guide. Every file has its own 96-bit IV and GCM tag.
-async function deriveKey(password, salt) {
+// Each pass wraps the same 32-byte guide key using a separate salt and IV.
+const saltSize = 16
+const ivSize = 12
+const recordSize = saltSize + ivSize + 32 + 16 // includes the AES-GCM tag
+
+async function unlockKey(password, records) {
+  if (!records.length || records.length % recordSize) throw Error('Invalid access file')
   const bytes = new TextEncoder().encode(password)
   const input = await crypto.subtle.importKey('raw', bytes, 'PBKDF2', false, ['deriveKey'])
   bytes.fill(0)
-  return crypto.subtle.deriveKey(
-    {name:'PBKDF2', hash:'SHA-256', salt, iterations:600000}, input,
-    {name:'AES-GCM', length:256}, false, ['decrypt']
-  )
+  for (let offset = 0; offset < records.length; offset += recordSize) {
+    const record = records.subarray(offset, offset + recordSize)
+    const salt = record.subarray(0, saltSize)
+    const iv = record.subarray(saltSize, saltSize + ivSize)
+    const wrappingKey = await crypto.subtle.deriveKey(
+      {name:'PBKDF2', hash:'SHA-256', salt, iterations:600000}, input,
+      {name:'AES-GCM', length:256}, false, ['unwrapKey']
+    )
+    try {
+      return await crypto.subtle.unwrapKey(
+        'raw', record.subarray(saltSize + ivSize), wrappingKey,
+        {name:'AES-GCM', iv}, 'AES-GCM', false, ['decrypt']
+      )
+    } catch (error) {
+      if (error.name !== 'OperationError') throw error
+    }
+  }
+  return null
 }
 
 function decrypt(key, packet) {
-  return crypto.subtle.decrypt({name:'AES-GCM', iv:packet.subarray(0,12)}, key, packet.subarray(12))
+  return crypto.subtle.decrypt({name:'AES-GCM', iv:packet.subarray(0,ivSize)}, key, packet.subarray(ivSize))
 }
 
 // Keep photos in memory for this document. A second selection supersedes a pending load.
@@ -74,18 +93,22 @@ form.addEventListener('submit', async event => {
   message.textContent = 'Unlocking…'
   let key, places
   try {
-    const data = await readFile('guide.bin')
-    key = await deriveKey(field.value, data.subarray(0,16))
-    const content = await decrypt(key, data.subarray(16))
-    places = JSON.parse(new TextDecoder().decode(content))
-  } catch (error) {
-    if (error.name === 'OperationError') {
+    const records = await readFile('passes.bin')
+    key = await unlockKey(field.value, records)
+    if (key) {
+      // The existing guide retains its original salt before the encrypted packet.
+      const data = await readFile('guide.bin')
+      const content = await decrypt(key, data.subarray(saltSize))
+      places = JSON.parse(new TextDecoder().decode(content))
+    } else {
       field.setAttribute('aria-invalid', 'true')
       message.textContent = 'Wrong ' + field.placeholder + '.'
       field.value = ''
-    } else {
-      message.textContent = 'Can’t load the map. Try again.'
     }
+  } catch {
+    message.textContent = 'Can’t load the map. Try again.'
+  }
+  if (!places) {
     field.readOnly = false
     submit.disabled = false
     reveal.disabled = false

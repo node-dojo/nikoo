@@ -1,4 +1,4 @@
-import {places} from './restaurants.js'
+export function startGuide(places, setPhoto){
 const $ = s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s))
 const modal=$('#restaurant'), viewport=$('#viewport'), atlas=$('#atlas')
 const panels=[$('#city'),$('#arts')], views=['map','directory']
@@ -17,10 +17,12 @@ function locate(a,x,y){a.style.setProperty('--x',x);a.style.setProperty('--y',y)
 function choose(sel,test){$$(sel).forEach(el=>el.setAttribute('aria-pressed',test(el)))}
 function addPlace(p){
  const pin=p.pin, panel=panels[pin.panel]
- const tile=locate(element('a',{class:'tile spot',href:hash(p),'aria-label':p.name+' · '+p.style+' · '+p.area}),pin.cx,pin.cy)
+ const tile=locate(element('a',{class:'tile spot','data-number':p.n,href:hash(p),'aria-label':p.name+' · '+p.style+' · '+p.area}),pin.cx,pin.cy)
  const words=element('span',{class:'caption'}), name=element('strong',{},p.name)
  words.append(name,element('span',{},p.style))
- tile.append(element('img',{src:p.photos[0].thumb,alt:'',draggable:false}),words)
+ const thumbnail=element('img',{alt:'',draggable:false})
+ setPhoto(thumbnail,p.photos[0].thumb)
+ tile.append(thumbnail,words)
  panel.append(tile)
  function target(x,y,cl){
   const button=locate(element('a',{class:'spot hit '+cl,href:hash(p),'aria-hidden':'true',title:p.name,tabindex:-1}),x,y)
@@ -33,13 +35,14 @@ function addPlace(p){
  const entry=element('a',{href:hash(p),class:'entry'})
  const meta=element('div',{class:'metadata'})
  meta.append(element('h3',{},p.name),element('span',{},p.area))
- entry.append(element('img',{src:p.photos[0].thumb,alt:'',loading:'lazy',width:700,height:390}),meta,element('div',{class:'style'},p.style),element('p',{},p.hook))
+ entry.append(element('img',{alt:'',loading:'lazy',width:700,height:390}),meta,element('div',{class:'style'},p.style),element('p',{},p.hook))
+ setPhoto(entry.querySelector('img'),p.photos[0].thumb)
  $('#entries').append(entry)
 }
 places.forEach(addPlace)
 function switchGallery(n){
  photo=n
- for(const sel of ['.tile img','.entry img'])$$(sel).forEach((img,i)=>{img.src=places[i].photos[n].thumb})
+ for(const sel of ['.tile img','.entry img'])$$(sel).forEach((img,i)=>{setPhoto(img,places[i].photos[n].thumb)})
  choose('[data-photo]',b=>Number(b.dataset.photo)===n)
 }
 $$('[data-photo]').forEach(b=>b.onclick=()=>switchGallery(+b.dataset.photo))
@@ -56,7 +59,7 @@ function setTheme(light){
 $('#theme').onclick=()=>setTheme(document.documentElement.dataset.theme!=='light')
 function shot(n){
  const ph=places[selected].photos[n],f=$('#feature')
- f.alt=ph.alt;f.src=ph.file;f.dataset.kind=n
+ f.alt=ph.alt;setPhoto(f,ph.file);f.dataset.kind=n
  $('#credit').href=ph.source;$('#credit').textContent=ph.credit
  choose('[data-shot]',b=>+b.dataset.shot===n)
 }
@@ -161,3 +164,4 @@ $('#arts').addEventListener('click',e=>{
  if(dist(nearest)<24)document.querySelector('.tile[href="'+hash(nearest)+'"]').click()
 })
 route()
+}

@@ -1,0 +1,149 @@
+/* The character and the window share a baseline. The form occupies the clear space to his right. */
+#access {
+  --scrim: rgb(0 0 0 / 52%);
+  --window: #181818;
+  --frame: #858585;
+  --input: #0d0d0d;
+  --chrome: #272727;
+  --shade: rgb(0 0 0 / 48%);
+  --shadow: 0 1.25rem 4rem var(--shade);
+  --radius: .65rem;
+  --corner: .32rem;
+  --bar: 2.5rem;
+  --input-size: 3.3rem;
+  --max-width: 40rem;
+  --gutter: clamp(.5rem,3vw,1.5rem);
+  --thin: 1px;
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  padding: var(--gutter);
+  background: var(--scrim);
+  display: grid;
+  place-items: center;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.locked {overflow:hidden}
+.locked #guide {user-select:none;pointer-events:none}
+.invitation {
+  position: relative;
+  width: min(100%, var(--max-width));
+  min-width: 0;
+  container-type: inline-size;
+}
+.window {
+  --slot: 22%;
+  margin: 18cqw 0 3cqw 11%;
+  background: var(--window);
+  border: var(--thin) solid var(--frame);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.buster {
+  position: absolute;
+  width: 29.5%;
+  height: auto;
+  left: 0;
+  bottom: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 .35rem .5rem var(--shade));
+}
+.title-bar {
+  display: flex;
+  align-items: center;
+  justify-content:center;
+  height: var(--bar);
+  padding: 0 2.6cqw 0 var(--slot);
+  gap: var(--sm);
+  color:var(--muted);
+  background: var(--chrome);
+  border-bottom: var(--line);
+}
+.title-bar:before, .title-bar:after {
+  content:'';
+  flex: 1;
+  height: .56rem;
+  background: repeating-linear-gradient(var(--edge) 0 var(--thin),transparent var(--thin) .25rem);
+}
+.title-bar svg {width:var(--md);height:var(--md)}
+#unlock {
+  margin: 0 7cqw 0 21cqw;
+  position:relative;
+  padding: 8.5cqw 0 10cqw;
+}
+#gate-heading {
+  font-size: 6.65cqw;
+  letter-spacing: -.065em;
+  line-height: 1.08;
+  margin-bottom: 4.5cqw;
+}
+.pass-field {
+  display:flex;
+  align-items:center;
+  height: var(--input-size);
+  padding: .2rem;
+  background: var(--input);
+  border: var(--thin) solid var(--frame);
+  border-radius:var(--corner);
+}
+#password {
+  font: inherit;
+  font-size: var(--body);
+  flex: 1;
+  min-width: 0;
+  width: 0;
+  border: none;
+  background: transparent;
+  padding: 0 0 0 var(--sm);
+  height: 100%;
+  outline: 0;
+  color:var(--ink);
+}
+#password::placeholder {color:var(--muted);opacity:1}
+#password::-ms-reveal {display:none}
+.pass-field:focus-within {border-color:var(--ink);box-shadow:0 0 0 var(--thin) var(--ink)}
+.pass-field button {
+  height:100%;
+  aspect-ratio:1;
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+}
+#reveal {color:var(--muted)}
+#reveal:hover {color:var(--ink)}
+#password[type="password"] ~ #reveal #slash {display:none}
+#enter {background:var(--ink);color:var(--input);border-radius:.16rem}
+#enter:hover {background:var(--muted)}
+#enter svg {width:1.4rem;height:1.4rem;stroke-width:2}
+#enter:disabled {opacity:.55}
+#gate-message {
+  position:absolute;
+  top:calc(100% - 10cqw + var(--sm));
+  font-size:var(--label);
+  line-height:1.3;
+  color:var(--muted);
+}
+@media (max-height:320px) {
+  #access {--max-width:23rem;place-items:safe center}
+  .window {margin-top:21cqw}
+}
+@container (max-width:490px) {
+  .buster {width:32%}
+  .window {margin-top:20cqw;--bar:1.9rem;--input-size:2.85rem}
+  #unlock {margin-inline:21.5cqw 4cqw;padding-block:8cqw 14cqw}
+  #gate-heading {font-size:7.6cqw}
+  #gate-message {top:calc(100% - 14cqw + var(--xs));font-size:.75rem}
+  #password {padding-left:var(--xs)}
+  #reveal {width:2.1rem}
+  .title-bar {padding-left:25%}
+  .title-bar {gap:var(--xs)}
+}
+@media(max-height: 510px) and (orientation:landscape) {
+  #access {--max-width:min(115dvh,36rem);--gutter:.5rem}
+}
+@media print {
+  .locked #guide {display:none}
+  #access {display:none}
+}

@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 318 778" role="img" aria-labelledby="character">
+<title id="character">Buster Baxter in a black hoodie, arms folded, glaring off to the left</title>
+<defs>
+ <linearGradient id="fur" x2=".95" y2=".35">
+  <stop stop-color="#ffeed1"/><stop offset=".45" stop-color="#fff4df"/><stop offset="1" stop-color="#f2daba"/>
+ </linearGradient>
+ <linearGradient id="cotton" x1="0" x2=".9" y2=".65">
+  <stop stop-color="#393332"/><stop offset=".47" stop-color="#282526"/><stop offset="1" stop-color="#19191e"/>
+ </linearGradient>
+ <linearGradient id="denim" x2="1" y2=".25">
+  <stop stop-color="#455064"/><stop offset="1" stop-color="#273145"/>
+ </linearGradient>
+</defs>
+<g stroke="#221716" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round">
+ <!-- Back shoe and denim -->
+ <path fill="#e8d3b0" d="M159 694q25-19 57-1c12 13 18 33 13 49-1 8-38 16-64 15-18 0-52-1-57-12-9-23 24-27 45-39z"/>
+ <path fill="#fbecd1" d="M131 719q19 1 21 20l-41 3q-6-14 20-23z"/>
+ <path fill="#c1ac90" d="M107 739q43 8 83-1l39-11v16c-9 12-109 27-121 4z"/>
+ <path fill="#2c3545" d="M63 508l122 12c-2 26-1 61 13 91 11 26 23 47 27 67l-3 7q11 11 5 19c-14 12-61 19-87 14l-7-12 3-9c-9-12-33-51-47-88-9-23-29-65-26-101z"/>
+ <path stroke="none" fill="#1e2636" d="M83 531l94 9q-6 42 23 91l-2 4-29-31 7 33-1 21 34 35-42-9-13 24-12-4z"/>
+ <path stroke-width="2.6" fill="none" d="M189 679l29 5m-31 19 18 3m-27-78 12 22"/>
+ <!-- Forward shoe -->
+ <path fill="#e8d4b6" d="M85 684c-6 23-36 30-55 40-17 9-17 30-9 38 11 12 69 10 87 3l50-22q8-3 5-20l-6-27-18-16z"/>
+ <path fill="#ffefd2" d="M20 740c8-23 41-26 62-11 7 5 11 20 10 27q-43 6-73-4z"/>
+ <path fill="#ccb394" d="M19 747q41 13 78 0l65-26 2 17q-2 6-7 8l-61 23c-15 4-62 6-75-3-6-5-6-15-2-19z"/>
+ <path fill="none" stroke-width="2.8" d="M22 755q34 11 74-1l53-20m-36 2 14-22q4-6 15-4l12 3M61 714l24 3 14 11"/>
+ <path fill="none" stroke="#5c4b40" stroke-width="7" d="M63 715q17-3 33 10m-21-18q17-4 36 10"/>
+ <path fill="none" stroke="#fff2d8" stroke-width="3.6" d="M63 715q17-3 33 10m-21-18q17-4 36 10"/>
+ <!-- Crossed leg -->
+ <path fill="url(#denim)" d="M60 524q-3 49 43 92l-17 40q-9 20-7 32l-8 8 2 9c19 12 45 20 87 14l10-9-4-9 10-9 8-29 46-87c8-15 9-35 4-57z"/>
+ <path fill="#20283a" stroke="none" d="M62 526l169-4c7 25-1 47-9 61l-37 70q-10 18-10 35l-20 11 8 9-6 9-26 2 7-18-29-15 35 5 17-33-30 2 36-11 44-89q-73 15-143-3z"/>
+ <path fill="#646778" stroke="none" d="M76 560q13 31 36 47l-20 49q-7 17 0 25l-10 5 1-16 21-55q-26-31-28-55M82 696q12 7 37 14l-38-8z"/>
+ <path stroke-width="2.8" fill="none" d="M104 614l21-41 11 2M96 604l10-4 3 4m-29 83 37-8m49 22-24-2m-55 3q38 14 76 8m-46-51q26-4 46-2m28-115q-2 19 24 23m5-23-35 76-14 30"/>
+ <!-- Hoodie body -->
+ <path fill="url(#cotton)" d="M66 358q52-33 152-9l29 17 16 53-18 53q-4 19 1 31l-4 13 1 22c-23 15-66 19-97 17-38-1-80-8-94-22l2-23q-8-9 0-26l-9-51z"/>
+ <path stroke="none" fill="#151519" d="M74 466q48-42 157-19l11 34q-4 12 1 21l-4 15-10 16-59 12-1-23 36-12-52 4-41-10-56-4z"/>
+ <path fill="none" stroke="#0e0e12" stroke-width="3" d="M54 513q38 21 115 16 54-3 74-12M74 508q21-1 26-28h84q4 28 30 31m-76-5 18 4"/>
+ <path fill="none" stroke="#494040" stroke-width="2.4" d="M59 526q43 20 109 15m61-39-17 2"/>
+ <!-- Hood behind the head -->
+ <path fill="#29262a" d="M59 390c-26-10-25-44-15-57 7-11 18-15 44-15l126-3c49 2 79 9 74 40-2 11-11 25-27 34l-71-12-62 27z"/>
+ <path stroke="none" fill="#474041" d="M41 350q5-26 32-26l100-4 26 32-107-10-31 16zM211 329q74-13 73 23l-15-7-6 14z"/>
+ <path fill="#151316" d="M61 352c6-22 170-40 202-7 7 8-16 27-36 28l-91 36z"/>
+ <path fill="url(#fur)" d="M100 320v49l35 26 56-44-2-45z"/>
+ <path fill="#d6b18e" stroke="none" d="M101 340l79-15-15 37-40 19-22-14z"/>
+ <!-- Hood folds and cords -->
+ <path fill="#333032" d="M43 348c7 9 33 11 54 18 19 6 43 24 45 39-9 1-34-9-50-9-30-1-47-19-49-48z"/>
+ <path fill="#262326" d="M266 345c-29 1-50-4-84 13-22 11-45 35-51 51 24-9 56-12 78-16 30-7 52-25 57-48z"/>
+ <path fill="none" stroke="#554c4b" stroke-width="3" d="M59 368l35 11m51 19q37-36 81-40"/>
+ <path fill="none" stroke="#0e0e12" stroke-width="7" d="M103 389q3 18 0 36m67-35q-5 24-2 38"/>
+ <path fill="none" stroke="#746459" stroke-width="2.5" d="M103 389q3 18 0 36m67-35q-5 24-2 38"/>
+ <!-- Folded sleeves, rear arm -->
+ <path fill="url(#cotton)" d="M64 364q-22 2-37 35c-10 23-20 48-17 64 4 23 26 32 58 27l66-15 63-33-19-37-104 26 11-22"/>
+ <path stroke="none" fill="#413a39" d="M65 366c-31 2-57 82-52 96q8-18 20-23l14-26q10-31 28-41z"/>
+ <path fill="#16161a" stroke="none" d="M18 468q15 8 43-4l66-21 20 19q-32 13-85 25c-19 3-39-2-44-19"/>
+ <path fill="none" stroke-width="3" d="M22 448q16-11 45-13m-5-2 20-4m-54 12 13-18m5 3 18 5"/>
+ <path fill="url(#cotton)" d="M230 377c22-21 49 8 59 36l12 29c11 27-4 48-30 54l-73-14-10-64"/>
+ <path fill="#484040" stroke="none" d="M253 374q28 12 38 50l9 27-14-10q-21-43-50-46z"/>
+ <path fill="url(#fur)" d="M158 415c16-8 22-18 38-26 17-9 31-9 34-2 13-1 22 3 21 11 10 5 4 15-3 18 3 6-6 12-10 15l-52 20-17-2z"/>
+ <path fill="#dfbb98" stroke="none" d="M182 434l67-25-3 8-9 12-47 19-11-2z"/>
+ <path stroke-width="2.7" fill="none" d="M230 387q-12-2-32 9m53 2q-13-6-41 6m38 12q-7-5-25 1"/>
+ <path fill="#28262a" d="M151 414l19-6q17 12 18 34l-27 10z"/>
+ <!-- Near hand and front sleeve -->
+ <path fill="url(#fur)" d="M121 425c-14-9-33-24-48-24-10-1-15 3-16 8-11 2-19 9-17 16-8 5-8 16 1 18-2 13 17 11 31 15 14 5 27 3 45 0l14-11z"/>
+ <path fill="#ddbb9b" stroke="none" d="M41 440q17-5 39 4l30-4-3 13-12 5-29-4-22-6z"/>
+ <path fill="none" stroke-width="2.7" d="M57 409q17-3 32 8m-49 8q13-8 36 2m-35 16q7-6 24-3"/>
+ <path fill="#242327" d="M133 425l-21-6c-12 8-18 24-18 43l23 10z"/>
+ <path fill="#0d0d11" stroke="none" d="M96 460l4-15 17 7-3 18z"/>
+ <path fill="url(#cotton)" d="M274 413l-10 20c-20-8-53-1-72-2q-30-1-60-12c-12 2-23 35-20 52q52 15 101 22c48 8 71 8 84-14q9-13 5-31"/>
+ <path fill="#17171c" stroke="none" d="M114 466q58 10 95 7 64-2 91-15c-5 46-48 41-92 32l-93-20z"/>
+ <path fill="none" stroke="#514747" stroke-width="3.6" d="M140 429q38 10 82 7l32 1"/>
+ <path fill="none" stroke="#110f12" stroke-width="3.1" d="M264 433l19 11m-19-11 14-15m-72 48q32-2 59-24m-124-5-6 24"/>
+ <!-- Face and ears -->
+ <g transform="rotate(-6 144 266)">
+  <path fill="url(#fur)" d="M85 190C60 141 21 29 54 17 86 2 110 110 121 178"/>
+  <path fill="#edab90" stroke-width="2.6" d="M90 164C75 134 48 44 61 40 75 35 96 122 101 156"/>
+  <path fill="url(#fur)" d="M152 180C159 120 185-5 226 15c32 16-13 127-34 179"/>
+  <path fill="#e7a78d" stroke-width="2.6" d="M170 158C179 115 201 32 218 37c16 5-19 100-32 132"/>
+  <path fill="#d48c75" stroke="none" d="M218 39q-20 19-39 108l-7 10c13-72 33-126 46-118M62 41q10 19 32 108l6 7C91 95 70 41 62 41"/>
+  <path fill="url(#fur)" stroke="none" d="M85 189q14-18 66-17c68 3 102 48 99 106-3 57-46 93-106 95-61 3-115-38-114-99q0-57 55-85z"/>
+  <path fill="#e2bc99" stroke="none" d="M200 188c64 37 72 144-13 177-35 14-82 4-99-7 58 12 112-4 136-49 20-36 8-87-24-121"/>
+  <path fill="none" d="M84 187c-35 15-56 52-55 92 1 58 51 96 115 95 62-1 107-39 107-102 0-42-21-74-56-90m-74-8q19-3 31-1"/>
+  <path fill="none" stroke="#fffbeb" stroke-width="4" d="M37 266q3-48 48-71"/>
+  <!-- Two small pupils looking past the left edge -->
+  <path fill="#fffcf0" stroke-width="3" d="M46 232q18-19 47 2c10 11 8 32-7 42-13 10-33 4-39-9q-10-15-1-35z"/>
+  <path fill="#fffcf0" stroke-width="3" d="M113 244q26-17 55-12c13 8 15 28 5 41-13 18-43 15-55-1q-9-11-5-28z"/>
+  <path fill="#211a19" stroke="none" d="M58 251q-1-12-9-10c-8 3-7 26 2 27q8 0 7-17M136 257c0-9-4-14-9-13-9 2-9 27 0 29q9 2 9-16"/>
+  <path fill="#2c1c17" stroke-width="1.7" d="M41 210q4 10 28 20 18 8 29 17 6 2 3-5-23-18-40-23zM105 245q4 4 13 2l44-12q15-4 23-14-15 6-32 8l-47 12z"/>
+  <path fill="#eca582" stroke-width="2.7" d="M83 284q14-4 24 1l-12 10q-6 0-12-11z"/>
+  <path d="M94 295l-1 8" fill="none" stroke-width="2.5"/>
+  <path fill="#fffdf0" stroke-width="2.6" d="M84 319l4 17q9 3 24-1l-1-19q-13-4-27 3z"/>
+  <path fill="none" stroke-width="2.6" d="M98 316l2 20"/>
+  <path fill="none" stroke-width="3.7" d="M69 330q26-32 65 0"/>
+  <path fill="none" stroke="#855447" stroke-width="2.3" d="M37 295l8-6m-4 14 9-7m-3 13 9-8m119-6 11 5m-4-12 13 6m-7-13 13 5"/>
+ </g>
+</g>
+</svg>

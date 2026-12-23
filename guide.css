@@ -178,9 +178,9 @@ dialog::backdrop{background:var(--glass)}
 }
 @media screen and (max-width:760px){
  #city .tile{width:calc(455 * var(--u));grid-template-rows:62% 38%}
- #city .tile[href="#the-little-door"]{left:calc(166 * var(--u));width:calc(536 * var(--u))}
- #city .tile[href="#lena-at-sendero"]{left:calc(569 * var(--u));width:calc(556 * var(--u))}
- #city .tile[href="#redbird"]{left:calc(839 * var(--u))}
+ #city .tile[data-number="02"]{left:calc(166 * var(--u));width:calc(536 * var(--u))}
+ #city .tile[data-number="03"]{left:calc(569 * var(--u));width:calc(556 * var(--u))}
+ #city .tile[data-number="04"]{left:calc(839 * var(--u))}
  #city .caption{padding:0 calc(14 * var(--u))}
  #city .caption strong{font-size:clamp(.8125rem,3.55vw,1rem);letter-spacing:-.055em;white-space:nowrap}
  #city h2{top:0}

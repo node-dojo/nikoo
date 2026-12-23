@@ -82,6 +82,67 @@ function photoLoader(key) {
   }
 }
 
+function showerConfetti(container) {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  if (reduced.matches) return
+  const canvas = document.createElement('canvas')
+  const ctx = canvas.getContext('2d')
+  if (!ctx) return
+  canvas.id = 'confetti'
+  canvas.setAttribute('aria-hidden', 'true')
+  container.append(canvas)
+
+  const style = getComputedStyle(canvas)
+  const heart = new Path2D('M0 5 C-10 -2 -4 -8 0 -4 C4 -8 10 -2 0 5Z')
+  const count = Math.min(220, Math.max(72, Math.round(innerWidth * innerHeight / 5800)))
+  const pieces = Array.from({length:count}, (_, i) => ({
+    x: Math.random(),
+    delay: Math.random() * 1000 - 120,
+    fall: 1500 + Math.random() * 850,
+    phase: Math.random() * 2 * Math.PI,
+    spin: (Math.random() - .5) * 8,
+    size: .75 + Math.random() * .65,
+    isHeart: i % 7 === 0
+  }))
+  const duration = Math.max(...pieces.map(piece => piece.delay + piece.fall))
+  const start = performance.now()
+  function draw(now) {
+    const elapsed = now - start
+    if (reduced.matches || elapsed >= duration) {
+      canvas.remove()
+      return
+    }
+    const width = innerWidth, height = innerHeight
+    const ratio = Math.min(devicePixelRatio, 2)
+    const w = Math.round(width * ratio), h = Math.round(height * ratio)
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w
+      canvas.height = h
+    }
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0)
+    ctx.clearRect(0, 0, width, height)
+    ctx.fillStyle = style.color
+    for (const piece of pieces) {
+      const progress = (elapsed - piece.delay) / piece.fall
+      if (progress < 0 || progress > 1) continue
+      const flutter = piece.phase + progress * 12
+      const x = piece.x * width + 26 * Math.sin(flutter)
+      const y = (height + 24) * progress * (.7 + .3 * progress) - 12
+      const face = Math.abs(Math.cos(flutter * 1.6))
+      ctx.save()
+      ctx.translate(x, y)
+      ctx.rotate(piece.isHeart ? .55 * Math.sin(flutter) : piece.phase + progress * piece.spin)
+      ctx.scale(piece.size, piece.size * (.18 + .82 * face))
+      ctx.globalAlpha = .4 + .6 * face
+      if (piece.isHeart) ctx.fill(heart)
+      else ctx.fillRect(-2, -5, 4, 10)
+      ctx.restore()
+    }
+    requestAnimationFrame(draw)
+  }
+  requestAnimationFrame(draw)
+}
+
 form.addEventListener('submit', async event => {
   event.preventDefault()
   if (submit.disabled) return
@@ -121,9 +182,11 @@ form.addEventListener('submit', async event => {
   document.body.classList.remove('locked')
   document.querySelector('#access').remove()
   startGuide(places, photoLoader(key))
-  if (!document.querySelector('#restaurant').open) {
+  const restaurant = document.querySelector('#restaurant')
+  if (!restaurant.open) {
     document.querySelector('nav a[aria-current]').focus({preventScroll:true})
   }
+  showerConfetti(restaurant.open ? restaurant : document.body)
 })
 
 if (globalThis.crypto?.subtle) {

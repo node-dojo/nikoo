@@ -1,3 +1,14 @@
+#access, #confetti {
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+}
+#confetti {
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
 /* The window sets the center line. The portrait sits on a separate layer. */
 #access {
   --scrim: rgb(0 0 0 / 52%);
@@ -14,9 +25,6 @@
   --max-width: 40rem;
   --gutter: clamp(.5rem,3vw,1.5rem);
   --thin: 1px;
-  position: fixed;
-  z-index: 10;
-  inset: 0;
   padding: var(--gutter);
   background: var(--scrim);
   display: grid;
@@ -178,5 +186,5 @@
 }
 @media print {
   .locked #guide {display:none}
-  #access {display:none}
+  #access, #confetti {display:none}
 }
